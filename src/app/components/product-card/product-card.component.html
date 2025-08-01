@@ -1,0 +1,56 @@
+<div class="card h-100 d-flex flex-column position-relative rounded-4 shadow-sm overflow-hidden">
+  <!-- Badge réduction -->
+  @if (product.discountPercent > 0) {
+    <span class="position-absolute top-0 start-0 m-2 badge bg-danger z-1">
+      -{{ product.discountPercent * 100 | number: '1.0-0' }}%
+    </span>
+  }
+
+  <!-- Image 16:9 -->
+  <div class="ratio ratio-16x9">
+    <img
+      [src]="product.image"
+      [alt]="product.title"
+      class="w-100 h-100 object-fit-cover"
+    />
+  </div>
+
+  <!-- Contenu -->
+  <div class="card-body d-flex flex-column justify-content-between px-4 py-3">
+    <!-- Partie haute : titre + description + prix -->
+    <div>
+      <h5 class="card-title fw-semibold mb-1">{{ product.title }}</h5>
+      <p class="text-muted small mb-2">{{ product.description }}</p>
+
+      <div class="text-dark fw-bold">
+        {{ (product.fullPrice * (1 - product.discountPercent)) | currency:'EUR' }}
+        @if (product.discountPercent > 0) {
+          <span class="text-muted text-decoration-line-through small ms-2">
+            {{ product.fullPrice | currency:'EUR' }}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- Features -->
+    @if (product.features.length > 0) {
+      <ul class="list-unstyled mt-3 mb-4">
+        @for (feature of product.features; track feature.title) {
+          <li class="d-flex align-items-center mb-1 text-secondary small">
+            <span class="material-icons me-2 fs-6">{{ feature.icon }}</span>
+            {{ feature.title }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- Bouton panier discret -->
+  <button
+    class="btn btn-light border position-absolute bottom-0 end-0 m-3 rounded-circle shadow-sm"
+    title="Ajouter au panier"
+  >
+    <i class="material-icons" (click)="addToCart()">add_shopping_cart</i>
+  </button>
+
+</div>

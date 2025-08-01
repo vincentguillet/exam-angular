@@ -1,0 +1,35 @@
+<div class="container my-5">
+
+  <!-- Search -->
+  <form [formGroup]="searchForm" class="d-flex" role="search">
+    <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search"
+           formControlName="search"/>
+
+    <div class="form-check ms-3">
+      <input class="form-check-input" type="checkbox" id="filterOnSale" formControlName="filterOnSale"/>
+      <label class="form-check-label" for="filterOnSale">En promotion uniquement</label>
+    </div>
+
+  </form>
+
+  <br>
+
+  @if (isLoading) {
+    <app-loader></app-loader>
+  }
+
+  <div class="row g-4">
+    @for (product of products; track product.id) {
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <app-product-card
+          [product]="product"
+          class="w-100"
+          (addedToCart)="onAddToCart($event)">
+        </app-product-card>
+      </div>
+    }
+  </div>
+
+  <app-toast [message]="toastMessage" [visible]="isToastVisible" [duration]="toastDuration"></app-toast>
+
+</div>

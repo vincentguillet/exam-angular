@@ -1,0 +1,10 @@
+@if (visible) {
+  <div class="position-fixed bottom-0 end-0 m-3">
+    <div class="alert alert-success d-flex align-items-center mb-0 shadow" role="alert">
+      <div class="flex-grow-1">
+        {{message}}
+      </div>
+      <button type="button" class="btn-close ms-3" aria-label="Fermer" (click)="visible=false"></button>
+    </div>
+  </div>
+}
